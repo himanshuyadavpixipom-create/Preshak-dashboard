@@ -18,6 +18,14 @@ Route::get('/fix-server', function () {
     // Scan for reminders so calendar gets populated
     Artisan::call('crm:scan-reminders');
 
+    // Sync Indian festivals for the current + next year so the calendar isn't empty
+    try {
+        Artisan::call('crm:sync-holidays', ['year' => now()->year]);
+        Artisan::call('crm:sync-holidays', ['year' => now()->year + 1]);
+    } catch (\Exception $e) {
+        // Non-fatal — holiday feed may be unreachable from this host; everything else still runs.
+    }
+
     // Setup Dummy Templates
     MessageTemplate::updateOrCreate(
         ['name' => 'Default WhatsApp Birthday', 'channel' => 'whatsapp', 'reminder_type' => 'birthday'],

@@ -189,7 +189,7 @@
                                     <div class="flex items-center gap-4">
                                         <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center {{ $log->status == 'sent' ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : ($log->status == 'failed' ? 'bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400' : 'bg-slate-50 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700') }}">
                                             @if($log->channel == 'whatsapp')
-                                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.388 0 12.038c0 2.128.553 4.205 1.603 6.035L.15 23.4l5.467-1.433c1.763.973 3.754 1.488 5.797 1.488 6.645 0 12.031-5.388 12.031-12.038C23.445 5.388 18.06 0 12.031 0zM17.47 16.59c-.233.655-1.344 1.258-1.854 1.342-.51.084-1.164.218-3.666-.816-3.033-1.253-4.992-4.34-5.143-4.542-.15-.202-1.229-1.635-1.229-3.118s.772-2.22 1.042-2.523c.27-.302.585-.378.78-.378.195 0 .39 0 .555.008.18.008.42-.067.645.47.24.57 1.155 2.81 1.26 3.03.105.22.18.47.03.77-.15.302-.225.488-.45.74-.225.253-.465.55-.675.755-.225.22-.465.455-.21.892.255.437 1.14 1.88 2.45 3.045 1.69 1.503 3.12 1.968 3.555 2.17.435.203.69.17.945-.118.255-.287 1.095-1.272 1.395-1.71.3-.437.6-.362 1.005-.21 4.05 1.503 1.95 2.41 1.95 2.41z"/></svg>
+                                                <x-icon name="message-circle" class="w-5 h-5" :stroke-width="1.75" />
                                             @elseif($log->channel == 'email')
                                                 <x-icon name="mail" class="w-5 h-5" :stroke-width="1.75" />
                                             @else

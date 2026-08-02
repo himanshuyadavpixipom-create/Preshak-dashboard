@@ -121,9 +121,12 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+        // Action Required only shows today's (or still-future-dated) pending items,
+        // not the historical backlog of anything ever left unsent.
         $pendingRemindersList = Reminder::with('client')
             ->where('status', 'pending')
-            ->whereDate('reminder_date', '<=', $today)
+            ->whereDate('reminder_date', '>=', $today)
+            ->orderBy('reminder_date')
             ->get();
 
         return view('dashboard', compact(

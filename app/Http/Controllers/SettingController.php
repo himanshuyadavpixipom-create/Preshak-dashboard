@@ -14,11 +14,19 @@ class SettingController extends Controller
         return view('integrations.index', compact('settings'));
     }
 
+    // Secret fields are rendered blank in the form (never echoed back into the page
+    // source); submitting them empty means "leave unchanged", not "clear it".
+    protected array $secretKeys = ['mail_password', 'twilio_auth_token', 'meta_whatsapp_token'];
+
     public function update(Request $request)
     {
         $data = $request->except(['_token', '_method']);
 
         foreach ($data as $key => $value) {
+            if (in_array($key, $this->secretKeys) && $value === '') {
+                continue;
+            }
+
             // Check if boolean logic applies based on the key name
             $type = 'string';
             if (str_contains($key, 'simulate') || str_contains($key, 'active')) {

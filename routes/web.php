@@ -7,11 +7,11 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 use App\Models\MessageTemplate;
 
-Route::get('/fix-server', function () {
+Route::middleware('auth')->get('/fix-server', function () {
     // Clear all caches
     Artisan::call('optimize:clear');
     Artisan::call('view:clear');
-    
+
     // Run migrations just in case
     Artisan::call('migrate', ['--force' => true]);
 
@@ -31,26 +31,25 @@ Route::get('/fix-server', function () {
         $holidaySyncMessage = " Holiday sync FAILED: " . $e->getMessage();
     }
 
-    // Setup Dummy Templates
-    MessageTemplate::updateOrCreate(
+    // Seed default templates only if they don't already exist, so repeated visits
+    // never silently overwrite templates the admin has since customized.
+    MessageTemplate::firstOrCreate(
         ['name' => 'Default WhatsApp Birthday', 'channel' => 'whatsapp', 'reminder_type' => 'birthday'],
         ['subject' => null, 'body' => 'Hi {{client_name}}, wishing you a very Happy Birthday! Hope you have a wonderful year ahead. - Preshak CRM', 'is_active' => true, 'is_default' => true]
     );
 
-    MessageTemplate::updateOrCreate(
+    MessageTemplate::firstOrCreate(
         ['name' => 'Default Email Anniversary', 'channel' => 'email', 'reminder_type' => 'anniversary'],
         ['subject' => 'Happy Anniversary {{client_name}}!', 'body' => 'Dear {{client_name}},\n\nWishing you a very Happy Anniversary! May your journey together be full of love.\n\nBest Regards,\nPreshak CRM', 'is_active' => true, 'is_default' => true]
     );
 
-    MessageTemplate::updateOrCreate(
+    MessageTemplate::firstOrCreate(
         ['name' => 'Default SMS Premium Due', 'channel' => 'sms', 'reminder_type' => 'premium_due'],
         ['subject' => null, 'body' => 'Dear {{client_name}}, this is a reminder that your premium for policy {{policy_number}} is due on {{premium_due_date}}. Please ignore if already paid.', 'is_active' => true, 'is_default' => true]
     );
 
-    return "Server fixed! Cache cleared, Database checked, and 3 Dummy Templates created. Please refresh your dashboard." . $holidaySyncMessage;
+    return "Server fixed! Cache cleared, Database checked, and default templates ensured. Please refresh your dashboard." . $holidaySyncMessage;
 });
-
-
 
 Route::get('/', function () {
     if (auth()->check()) {

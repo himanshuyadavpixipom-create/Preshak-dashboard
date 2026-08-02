@@ -5,7 +5,7 @@
         <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">{{ $title }}</p>
         <p class="text-4xl font-extrabold text-slate-900 mt-2.5 tracking-tight">{{ $value }}</p>
         @if($trend)
-            <div class="inline-flex items-center mt-3 text-xs font-semibold text-primary-700 bg-primary-50 px-2.5 py-1 rounded-full border border-primary-100">
+            <div class="inline-flex items-center mt-3 text-xs font-semibold text-accent-700 bg-accent-50 px-2.5 py-1 rounded-full border border-accent-100">
                 {{ $trend }}
             </div>
         @endif

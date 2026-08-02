@@ -36,6 +36,7 @@ class UpdateClientRequest extends FormRequest
             'address' => ['nullable', 'string', 'max:1000'],
             'notes' => ['nullable', 'string'],
             'status' => ['required', 'string', 'in:active,inactive'],
+            'preferred_language' => ['required', 'string', 'in:english,hindi'],
             'groups' => ['nullable', 'array'],
             'groups.*' => ['exists:groups,id']
         ];

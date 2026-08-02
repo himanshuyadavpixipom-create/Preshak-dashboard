@@ -51,11 +51,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('clients/export', [ClientController::class, 'export'])->name('clients.export');
     Route::post('clients/import', [ClientController::class, 'import'])->name('clients.import');
+    Route::post('clients/{client}/mark-paid', [\App\Http\Controllers\PaymentRecordController::class, 'markPaid'])->name('clients.mark-paid');
     Route::resource('clients', ClientController::class);
     Route::resource('groups', \App\Http\Controllers\GroupController::class);
     Route::get('broadcasts/create', [\App\Http\Controllers\BroadcastController::class, 'create'])->name('broadcasts.create');
     Route::post('broadcasts', [\App\Http\Controllers\BroadcastController::class, 'store'])->name('broadcasts.store');
-    Route::resource('reminders', \App\Http\Controllers\ReminderController::class);
     Route::post('reminders/dispatch-bulk', [DashboardController::class, 'bulkDispatchReminders'])->name('reminders.dispatch.bulk');
     Route::post('reminders/{id}/dispatch', [DashboardController::class, 'dispatchReminder'])->name('reminders.dispatch');
     Route::post('/reminders/scan', [DashboardController::class, 'scanReminders'])->name('reminders.scan');

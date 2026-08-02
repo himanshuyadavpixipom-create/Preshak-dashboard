@@ -35,7 +35,7 @@ class SettingController extends Controller
         // For boolean toggles that might be absent from request when unchecked:
         $expectedBooleans = [
             'email_simulate', 'sms_simulate', 'whatsapp_simulate',
-            'sms_active', 'whatsapp_active'
+            'sms_active', 'whatsapp_active', 'admin_digest_whatsapp_enabled'
         ];
         foreach ($expectedBooleans as $boolKey) {
             if (!$request->has($boolKey)) {

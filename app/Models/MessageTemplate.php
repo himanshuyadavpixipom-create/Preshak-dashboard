@@ -13,6 +13,7 @@ class MessageTemplate extends Model
         'name',
         'reminder_type',
         'channel',
+        'language',
         'subject',
         'body',
         'provider_template_id',
@@ -27,7 +28,7 @@ class MessageTemplate extends Model
     ];
 
     /**
-     * Boot function to enforce single default template per type + channel.
+     * Boot function to enforce single default template per type + channel + language.
      */
     protected static function booted()
     {
@@ -35,6 +36,7 @@ class MessageTemplate extends Model
             if ($template->is_default) {
                 static::where('reminder_type', $template->reminder_type)
                     ->where('channel', $template->channel)
+                    ->where('language', $template->language)
                     ->where('id', '!=', $template->id)
                     ->update(['is_default' => false]);
             }

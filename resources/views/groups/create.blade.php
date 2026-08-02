@@ -4,38 +4,37 @@
 
     <div class="max-w-3xl mx-auto">
         <div class="mb-6">
-            <a href="{{ route('groups.index') }}" class="text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors flex items-center gap-2">
+            <a href="{{ route('groups.index') }}" class="text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors inline-flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                 Back to Groups
             </a>
         </div>
 
         <x-section-card>
-            <form action="{{ route('groups.store') }}" method="POST" class="space-y-6">
+            <form action="{{ route('groups.store') }}" method="POST" class="space-y-6" x-data="{ submitting: false }" @submit="submitting = true">
                 @csrf
 
                 <div>
-                    <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Group Name <span class="text-red-500">*</span></label>
-                    <input type="text" name="name" id="name" value="{{ old('name') }}" required 
-                           class="w-full rounded-lg border-slate-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm sm:text-sm">
-                    @error('name') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                    <x-input-label for="name" value="Group Name *" />
+                    <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name')" required autofocus />
+                    <x-input-error :messages="$errors->get('name')" class="mt-2" />
                 </div>
 
                 <div>
-                    <label for="description" class="block text-sm font-medium text-slate-700 mb-1">Description</label>
-                    <textarea name="description" id="description" rows="3" 
-                              class="w-full rounded-lg border-slate-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm sm:text-sm">{{ old('description') }}</textarea>
-                    <p class="mt-1 text-xs text-slate-500">Optional. Briefly describe the purpose of this group.</p>
-                    @error('description') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                    <x-input-label for="description" value="Description" />
+                    <textarea name="description" id="description" rows="3"
+                              class="mt-1 block w-full rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 text-slate-900 dark:text-white focus:ring-accent-500 focus:border-accent-500 shadow-sm sm:text-sm transition-colors">{{ old('description') }}</textarea>
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Optional. Briefly describe the purpose of this group.</p>
+                    <x-input-error :messages="$errors->get('description')" class="mt-2" />
                 </div>
 
-                <div class="pt-4 flex items-center justify-end border-t border-slate-100 gap-4">
-                    <a href="{{ route('groups.index') }}" class="px-4 py-2 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+                <div class="pt-4 flex items-center justify-end border-t border-slate-100 dark:border-slate-700 gap-4">
+                    <a href="{{ route('groups.index') }}" class="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
                         Cancel
                     </a>
-                    <button type="submit" class="px-6 py-2 bg-primary-600 text-white rounded-lg text-sm font-semibold hover:bg-primary-700 focus:ring-2 focus:ring-primary-500/50 transition-colors shadow-sm">
-                        Create Group
-                    </button>
+                    <x-primary-button x-bind:disabled="submitting">
+                        <span x-text="submitting ? 'Creating...' : 'Create Group'">Create Group</span>
+                    </x-primary-button>
                 </div>
             </form>
         </x-section-card>

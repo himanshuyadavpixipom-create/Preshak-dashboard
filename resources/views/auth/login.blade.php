@@ -31,7 +31,7 @@
             <x-text-input id="password" class="block w-full rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:ring-accent-500 focus:border-accent-500 transition-all shadow-sm"
                             type="password"
                             name="password"
-                            required autocomplete="current-password" placeholder="••••••••" />
+                            required autocomplete="current-password" placeholder="Enter your password" />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 

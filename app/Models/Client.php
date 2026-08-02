@@ -26,6 +26,7 @@ class Client extends Model
         'address',
         'notes',
         'status',
+        'preferred_language',
     ];
 
     protected $casts = [
@@ -42,6 +43,25 @@ class Client extends Model
     public function groups()
     {
         return $this->belongsToMany(Group::class);
+    }
+
+    public function paymentRecords()
+    {
+        return $this->hasMany(PaymentRecord::class);
+    }
+
+    /**
+     * The payment record for the client's currently active premium_due_date cycle, if any.
+     */
+    public function currentPaymentRecord()
+    {
+        if (! $this->premium_due_date) {
+            return null;
+        }
+
+        return $this->paymentRecords()
+            ->whereDate('due_date', $this->premium_due_date)
+            ->first();
     }
 
     /**

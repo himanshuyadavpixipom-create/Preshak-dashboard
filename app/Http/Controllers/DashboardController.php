@@ -25,6 +25,16 @@ class DashboardController extends Controller
         $pendingReminders = Reminder::where('status', 'pending')->count();
         $failedDeliveries = \App\Models\DeliveryLog::where('status', 'failed')->count();
 
+        // Payment Status Tracker (current month, by due date)
+        $monthPayments = \App\Models\PaymentRecord::whereBetween('due_date', [$startOfMonth, $endOfMonth])->get();
+        $paymentStats = [
+            'paid' => $monthPayments->where('status', \App\Models\PaymentRecord::STATUS_PAID)->count(),
+            'overdue' => $monthPayments->where('status', '!=', \App\Models\PaymentRecord::STATUS_PAID)
+                ->filter(fn ($p) => $p->due_date->isBefore($today))->count(),
+            'pending' => $monthPayments->where('status', '!=', \App\Models\PaymentRecord::STATUS_PAID)
+                ->filter(fn ($p) => ! $p->due_date->isBefore($today))->count(),
+        ];
+
         // Fetch Month Events (Reminders & Festivals)
         $monthReminders = Reminder::with('client')
             ->whereBetween('reminder_date', [$startOfMonth, $endOfMonth])
@@ -59,24 +69,39 @@ class DashboardController extends Controller
                         $details = 'Date of Birth';
                     }
 
+                    $hue = match ($rem->type) {
+                        'birthday' => 'rose',
+                        'anniversary' => 'violet',
+                        'premium_due' => 'teal',
+                        default => 'terracotta',
+                    };
+                    $reminderColors = [
+                        'rose' => 'bg-avatar-rose-600',
+                        'violet' => 'bg-avatar-violet-600',
+                        'teal' => 'bg-avatar-teal-600',
+                        'terracotta' => 'bg-avatar-terracotta-600',
+                    ];
+
                     $dayEvents[] = [
                         'id' => 'rem_'.$rem->id,
                         'type' => 'reminder',
+                        'hue' => $hue,
                         'title' => $clientName . ' ' . ucwords($typeFormatted),
                         'details' => $details,
-                        'color' => 'bg-accent-500'
+                        'color' => $reminderColors[$hue]
                     ];
                 }
             }
-            
+
             foreach ($monthFestivals as $fest) {
                 if ($fest->festival_date->format('Y-m-d') === $dateString) {
                     $dayEvents[] = [
                         'id' => 'fest_'.$fest->id,
                         'type' => 'festival',
+                        'hue' => 'amber',
                         'title' => $fest->name,
                         'details' => 'Festival / Holiday',
-                        'color' => 'bg-violet-500'
+                        'color' => 'bg-avatar-amber-600'
                     ];
                 }
             }
@@ -109,6 +134,7 @@ class DashboardController extends Controller
             'calendarDays',
             'upcomingFestivals',
             'pendingRemindersList',
+            'paymentStats',
             'today'
         ));
     }

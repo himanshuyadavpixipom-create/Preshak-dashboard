@@ -10,6 +10,8 @@ class Festival extends Model
         'name',
         'festival_date',
         'category',
+        'source',
+        'external_id',
     ];
 
     protected $casts = [

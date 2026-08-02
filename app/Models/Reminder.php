@@ -15,9 +15,14 @@ class Reminder extends Model
     public const STATUS_FAILED = 'failed';
     public const STATUS_CANCELLED = 'cancelled';
 
+    public const ESCALATION_SOFT = 'soft';   // T-7, SMS
+    public const ESCALATION_MID = 'mid';     // T-3, WhatsApp
+    public const ESCALATION_FINAL = 'final'; // T-0, configurable channel
+
     protected $fillable = [
         'client_id',
         'type',
+        'escalation_step',
         'source',
         'title',
         'event_date',

@@ -27,6 +27,7 @@ class StoreMessageTemplateRequest extends FormRequest
             'reminder_type' => ['required', 'string', 'in:birthday,anniversary,premium_due,custom'],
             'channels' => ['required', 'array', 'min:1'],
             'channels.*' => ['string', 'in:whatsapp,sms,email'],
+            'language' => ['required', 'string', 'in:english,hindi'],
             'subject' => ['nullable', 'string', 'max:255'],
             'body' => ['required', 'string'],
             'provider_template_id' => ['nullable', 'string', 'max:255'],

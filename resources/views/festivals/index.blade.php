@@ -14,7 +14,7 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="bg-slate-50/50 dark:bg-slate-800/50 border-b border-slate-200/60 dark:border-slate-700/60">
+                        <tr class="bg-slate-50/50 dark:bg-slate-800/50 border-b border-slate-200/60 dark:border-slate-700/60 sticky top-0 z-10">
                             <th class="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Festival Name</th>
                             <th class="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Date</th>
                             <th class="px-6 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Category</th>
@@ -23,7 +23,7 @@
                     </thead>
                     <tbody class="divide-y divide-slate-100 dark:divide-slate-700/50">
                         @foreach($festivals as $festival)
-                            <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors group">
+                            <tr class="odd:bg-white even:bg-slate-50/40 dark:odd:bg-slate-800 dark:even:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors group">
                                 <td class="px-6 py-4 text-sm font-semibold text-slate-900 dark:text-white">
                                     {{ $festival->name }}
                                 </td>
@@ -36,7 +36,7 @@
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-right whitespace-nowrap">
-                                    <div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <div class="flex justify-end gap-2">
                                         <a href="{{ route('festivals.edit', $festival) }}" class="p-2 text-slate-400 hover:text-accent-600 hover:bg-accent-50 dark:hover:bg-slate-700 rounded-lg transition-colors">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
                                         </a>

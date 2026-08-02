@@ -18,7 +18,7 @@ export default {
             },
             colors: {
                 primary: {
-                    // Deep Navy / Slate
+                    // Deep Navy / Slate (neutral scale, kept for reference)
                     50: '#f8fafc',
                     100: '#f1f5f9',
                     200: '#e2e8f0',
@@ -32,17 +32,38 @@ export default {
                     950: '#020617',
                 },
                 accent: {
-                    // Refined muted cyan-teal
-                    50: '#ecfeff',
-                    100: '#cffafe',
-                    200: '#a5f3fc',
-                    300: '#67e8f9',
-                    400: '#22d3ee', // Dark mode softer
-                    500: '#06b6d4',
-                    600: '#0891b2', // Light mode base
-                    700: '#0e7490',
-                    800: '#155e75',
-                    900: '#164e63',
+                    // Marigold — warm coral-orange, the app's single brand hue
+                    50: '#fdf3ee',
+                    100: '#fbe3d5',
+                    200: '#f6c7ab',
+                    300: '#f0a67c',
+                    400: '#e97f4c',
+                    500: '#e0602c',
+                    600: '#c94f22', // Light mode base
+                    700: '#a53f1b',
+                    800: '#7d3016',
+                    900: '#5c2411',
+                },
+                brand2: {
+                    // Deep teal — secondary structural color (links, trust accents)
+                    50: '#eafaf6',
+                    100: '#cdf1e8',
+                    200: '#9de3d3',
+                    300: '#63cdb8',
+                    400: '#33ac97',
+                    500: '#1a8a78',
+                    600: '#0e6f66',
+                    700: '#0b5850',
+                    800: '#0a453f',
+                    900: '#083732',
+                },
+                avatar: {
+                    rose: { 100: '#fbe4e9', 600: '#d9556f' },
+                    amber: { 100: '#faedd6', 600: '#c98a1f' },
+                    teal: { 100: '#ddf3ec', 600: '#1f9e82' },
+                    indigo: { 100: '#e3e9fb', 600: '#4c6fd6' },
+                    violet: { 100: '#f0e4f9', 600: '#9457c9' },
+                    terracotta: { 100: '#fae4d8', 600: '#c15a2e' },
                 },
                 support: {
                     violet: '#8b5cf6',

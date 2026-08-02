@@ -1,31 +1,31 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-                {{ __('Preview Template: ') }} {{ $template->name }}
-            </h2>
-            <a href="{{ route('templates.index') }}" class="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">&larr; Back to Templates</a>
-        </div>
-    </x-slot>
+    <x-slot name="title">Preview Template</x-slot>
+    <x-slot name="subtitle">{{ $template->name }}</x-slot>
 
-    <div class="py-12">
-        <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 shadow overflow-hidden sm:rounded-lg mb-6">
-                <div class="px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200 dark:border-gray-700">
+    <div class="mb-6 flex justify-between items-center">
+        <a href="{{ route('templates.index') }}" class="text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors inline-flex items-center">
+            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Back to Templates
+        </a>
+    </div>
+
+    <div class="max-w-4xl mx-auto">
+            <div class="bg-white dark:bg-slate-800 shadow-soft overflow-hidden rounded-2xl border border-slate-200/60 dark:border-slate-700/60 mb-6">
+                <div class="px-4 py-5 sm:px-6 flex justify-between items-center border-b border-slate-100 dark:border-slate-700">
                     <div>
-                        <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-gray-100">
+                        <h3 class="text-lg leading-6 font-bold text-slate-900 dark:text-white">
                             Render Context
                         </h3>
-                        <p class="mt-1 max-w-2xl text-sm text-gray-500 dark:text-gray-400">
+                        <p class="mt-1 max-w-2xl text-sm text-slate-500 dark:text-slate-400">
                             Currently previewing using client: <strong>{{ $client->name }}</strong>
                             @if($reminder)
-                                <span class="text-xs text-gray-400 ml-2">(Simulating via Reminder ID #{{ $reminder->id }})</span>
+                                <span class="text-xs text-slate-400 ml-2">(Simulating via Reminder ID #{{ $reminder->id }})</span>
                             @else
-                                <span class="text-xs text-gray-400 ml-2">(Simulating via Random Client Context)</span>
+                                <span class="text-xs text-slate-400 ml-2">(Simulating via Random Client Context)</span>
                             @endif
                         </p>
                     </div>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 capitalize">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-accent-100 text-accent-800 dark:bg-accent-900/50 dark:text-accent-300 capitalize">
                         {{ $template->channel }} Message
                     </span>
                 </div>
@@ -72,6 +72,5 @@
                 @endif
                 
             </div>
-        </div>
     </div>
 </x-app-layout>

@@ -19,11 +19,16 @@ Route::get('/fix-server', function () {
     Artisan::call('crm:scan-reminders');
 
     // Sync Indian festivals for the current + next year so the calendar isn't empty
+    $holidaySyncMessage = '';
     try {
         Artisan::call('crm:sync-holidays', ['year' => now()->year]);
+        $out1 = trim(Artisan::output());
         Artisan::call('crm:sync-holidays', ['year' => now()->year + 1]);
+        $out2 = trim(Artisan::output());
+        $holidaySyncMessage = " Holiday sync: [{$out1}] [{$out2}]";
     } catch (\Exception $e) {
         // Non-fatal — holiday feed may be unreachable from this host; everything else still runs.
+        $holidaySyncMessage = " Holiday sync FAILED: " . $e->getMessage();
     }
 
     // Setup Dummy Templates
@@ -42,7 +47,7 @@ Route::get('/fix-server', function () {
         ['subject' => null, 'body' => 'Dear {{client_name}}, this is a reminder that your premium for policy {{policy_number}} is due on {{premium_due_date}}. Please ignore if already paid.', 'is_active' => true, 'is_default' => true]
     );
 
-    return "Server fixed! Cache cleared, Database checked, and 3 Dummy Templates created. Please refresh your dashboard.";
+    return "Server fixed! Cache cleared, Database checked, and 3 Dummy Templates created. Please refresh your dashboard." . $holidaySyncMessage;
 });
 
 

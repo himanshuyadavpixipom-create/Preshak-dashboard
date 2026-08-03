@@ -61,6 +61,7 @@ class MessagePreparationService
                 'event_date' => $reminder->event_date,
                 'provider_template_id' => $template->provider_template_id,
                 'content_variables' => $rendered['content_variables'] ?? null,
+                'language' => $template->language,
             ]
         ];
     }

@@ -109,23 +109,23 @@
 
                                 <!-- Approved WhatsApp Template (Twilio Content SID / Meta Template Name) -->
                                 <div class="pt-4 border-t border-slate-100 dark:border-slate-700">
-                                    <h3 class="text-sm font-medium text-slate-800 dark:text-slate-200 mb-4">Approved WhatsApp Template (Optional)</h3>
+                                    <h3 class="text-sm font-medium text-slate-800 dark:text-slate-200 mb-4">Approved Provider Template (required for live Fast2SMS)</h3>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
                                         Required for messaging clients outside a 24-hour session — which is the normal case for proactive reminders. Leave blank only if you're just testing with free-form text.
                                     </p>
 
                                     <div class="grid grid-cols-1 gap-6">
                                         <div>
-                                            <label for="provider_template_id" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Twilio Content SID <span class="font-normal text-slate-400">or</span> Meta Template Name</label>
+                                            <label for="provider_template_id" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Provider Template ID</label>
                                             <input type="text" name="provider_template_id" id="provider_template_id" value="{{ old('provider_template_id') }}" class="mt-1 block w-full shadow-sm sm:text-sm rounded-lg border-slate-300 dark:border-slate-600 dark:bg-slate-900 dark:text-white focus:ring-accent-500 focus:border-accent-500 transition-colors" placeholder="e.g. HXb5b62575... (Twilio) or happy_birthday (Meta)">
-                                            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Whichever provider is active in Integrations settings uses this field — Twilio expects a Content SID, Meta expects the exact approved template name.</p>
+                                            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">For WhatsApp, enter Twilio Content SID or Meta template name. For Fast2SMS SMS, enter the Message ID from Fast2SMS DLT Manager (not the 19-digit telecom template ID). Configure SMS and WhatsApp separately if their IDs differ.</p>
                                             @error('provider_template_id') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
                                         </div>
 
                                         <div>
                                             <label for="content_variables" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Content Variables (JSON)</label>
                                             <textarea id="content_variables" name="content_variables" rows="3" class="mt-1 block w-full shadow-sm sm:text-sm font-mono rounded-lg border-slate-300 dark:border-slate-600 dark:bg-slate-900 dark:text-white focus:ring-accent-500 focus:border-accent-500 transition-colors" placeholder='{"1": "@{{client_name}}", "2": "@{{premium_due_date}}"}'>{{ old('content_variables') }}</textarea>
-                                            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Numbered placeholders matching your approved template's variables, in order — used as Twilio Content Variables or as Meta's body parameters (1st, 2nd, ... in order).</p>
+                                            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Numbered JSON placeholders matching the approved template's variables in order (1, 2, ...). Fast2SMS uses the approved DLT text rather than the free-form body; keep the body in sync for logs and previews.</p>
                                             @error('content_variables') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
                                         </div>
                                     </div>

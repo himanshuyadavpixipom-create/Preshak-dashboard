@@ -47,6 +47,20 @@
                     <x-input-error :messages="$errors->get('channels')" class="mt-2" />
                 </div>
 
+                @if($fast2sms)
+                    <div>
+                        <x-input-label for="sms_template_id" value="Fast2SMS DLT Template (required when sending SMS)" />
+                        <select name="sms_template_id" id="sms_template_id" class="mt-1 block w-full rounded-xl border-slate-200 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+                            <option value="">Select an approved SMS template</option>
+                            @foreach($smsTemplates as $smsTemplate)
+                                <option value="{{ $smsTemplate->id }}" @selected(old('sms_template_id') == $smsTemplate->id)>{{ $smsTemplate->name }}</option>
+                            @endforeach
+                        </select>
+                        <p class="text-xs text-slate-500 mt-1">Fast2SMS sends the approved DLT template; the message body below is used for other channels.</p>
+                        <x-input-error :messages="$errors->get('sms_template_id')" class="mt-2" />
+                    </div>
+                @endif
+
                 <!-- Subject (for Email) -->
                 <div>
                     <x-input-label for="subject" value="Subject (For Email Only)" />

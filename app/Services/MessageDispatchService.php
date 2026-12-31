@@ -7,7 +7,7 @@ use App\Models\DeliveryLog;
 use App\Models\MessageTemplate;
 use App\Models\Setting;
 use App\Services\Providers\EmailProvider;
-use App\Services\Providers\TwilioSmsProvider;
+use App\Services\Providers\SmsProviderResolver;
 use App\Services\Providers\WhatsAppProvider;
 use Exception;
 
@@ -86,7 +86,7 @@ class MessageDispatchService
                     // Resolve the correct provider
                     $provider = match ($channel) {
                         'email' => app(EmailProvider::class),
-                        'sms' => app(TwilioSmsProvider::class),
+                        'sms' => SmsProviderResolver::resolve(),
                         'whatsapp' => app(WhatsAppProvider::class),
                         default => throw new Exception("Unknown channel '{$channel}'"),
                     };

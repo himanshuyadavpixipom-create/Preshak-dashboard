@@ -73,11 +73,29 @@
             <!-- SMS Integration Settings -->
             <x-section-card title="SMS Integration">
                 <p class="-mt-4 mb-6 text-sm text-slate-500 dark:text-slate-400">
-                    Configure your Twilio account for SMS sending.
+                    Choose an SMS provider. Fast2SMS supports approved DLT messages for Indian mobile numbers.
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-6 gap-6">
                     <div class="sm:col-span-6">
-                        <x-input-label value="Twilio Account SID" />
+                        <x-input-label value="SMS Provider" />
+                        <select name="sms_driver" class="mt-1 block w-full max-w-sm rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 dark:text-white">
+                            <option value="twilio" @selected(($settings['sms_driver'] ?? 'twilio') === 'twilio')>Twilio</option>
+                            <option value="fast2sms" @selected(($settings['sms_driver'] ?? 'twilio') === 'fast2sms')>Fast2SMS (India)</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-6">
+                        <x-input-label value="Fast2SMS API Key" />
+                        <x-text-input type="password" name="fast2sms_api_key" value="" autocomplete="new-password" placeholder="{{ !empty($settings['fast2sms_api_key']) ? 'Leave blank to keep current' : 'API key' }}" class="mt-1 block w-full" />
+                        <x-input-error :messages="$errors->get('fast2sms_api_key')" class="mt-2" />
+                    </div>
+                    <div class="sm:col-span-6">
+                        <x-input-label value="Fast2SMS DLT Sender ID" />
+                        <x-text-input type="text" name="fast2sms_sender_id" value="{{ $settings['fast2sms_sender_id'] ?? '' }}" class="mt-1 block w-full" />
+                        <p class="mt-1 text-xs text-slate-500">Use an approved sender ID in Fast2SMS DLT Manager. Configure each SMS template with its Fast2SMS Message ID and ordered variables.</p>
+                        <x-input-error :messages="$errors->get('fast2sms_sender_id')" class="mt-2" />
+                    </div>
+                    <div class="sm:col-span-6">
+                        <x-input-label value="Twilio Account SID (also used for Twilio WhatsApp)" />
                         <x-text-input type="text" name="twilio_sid" value="{{ $settings['twilio_sid'] ?? '' }}" class="mt-1 block w-full" />
                     </div>
                     <div class="sm:col-span-6" x-data="{ show: false }">

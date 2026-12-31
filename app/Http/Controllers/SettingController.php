@@ -16,14 +16,19 @@ class SettingController extends Controller
 
     // Secret fields are rendered blank in the form (never echoed back into the page
     // source); submitting them empty means "leave unchanged", not "clear it".
-    protected array $secretKeys = ['mail_password', 'twilio_auth_token', 'meta_whatsapp_token'];
+    protected array $secretKeys = ['mail_password', 'twilio_auth_token', 'meta_whatsapp_token', 'fast2sms_api_key'];
 
     public function update(Request $request)
     {
+        $request->validate([
+            'sms_driver' => 'sometimes|required|in:twilio,fast2sms',
+            'fast2sms_api_key' => 'nullable|string|max:512',
+            'fast2sms_sender_id' => 'nullable|string|max:20',
+        ]);
         $data = $request->except(['_token', '_method']);
 
         foreach ($data as $key => $value) {
-            if (in_array($key, $this->secretKeys) && $value === '') {
+            if (in_array($key, $this->secretKeys) && ($value === '' || $value === null)) {
                 continue;
             }
 

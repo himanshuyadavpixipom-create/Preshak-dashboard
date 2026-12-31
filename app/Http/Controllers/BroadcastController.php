@@ -6,7 +6,10 @@ use Illuminate\Http\Request;
 use App\Models\Group;
 use App\Models\DeliveryLog;
 use App\Services\Providers\EmailProvider;
-use App\Services\Providers\TwilioSmsProvider;
+use App\Services\Providers\SmsProviderResolver;
+use App\Models\Setting;
+use App\Models\MessageTemplate;
+use App\Services\TemplateRenderingService;
 use App\Services\Providers\WhatsAppProvider;
 
 class BroadcastController extends Controller
@@ -14,7 +17,10 @@ class BroadcastController extends Controller
     public function create()
     {
         $groups = Group::orderBy('name')->get();
-        return view('broadcasts.create', compact('groups'));
+        $fast2sms = Setting::getValue('sms_driver', 'twilio') === 'fast2sms';
+        $smsTemplates = $fast2sms ? MessageTemplate::where('channel', 'sms')->where('is_active', true)
+            ->whereNotNull('provider_template_id')->orderBy('name')->get() : collect();
+        return view('broadcasts.create', compact('groups', 'fast2sms', 'smsTemplates'));
     }
 
     public function store(Request $request)
@@ -22,9 +28,20 @@ class BroadcastController extends Controller
         $validated = $request->validate([
             'group_id' => 'required|exists:groups,id',
             'channels' => 'required|array|min:1',
+            'channels.*' => 'in:email,sms,whatsapp',
+            'sms_template_id' => 'nullable|integer',
             'subject' => 'nullable|string|max:255',
             'body' => 'required|string'
         ]);
+
+        $smsTemplate = null;
+        if (in_array('sms', $validated['channels'], true) && Setting::getValue('sms_driver', 'twilio') === 'fast2sms') {
+            $smsTemplate = MessageTemplate::where('channel', 'sms')->where('is_active', true)
+                ->whereNotNull('provider_template_id')->find($validated['sms_template_id'] ?? null);
+            if (!$smsTemplate || !preg_match('/^\d+$/D', (string) $smsTemplate->provider_template_id)) {
+                return back()->withInput()->withErrors(['sms_template_id' => 'Select an active Fast2SMS DLT template with its Message ID.']);
+            }
+        }
 
         $group = Group::with('clients')->findOrFail($validated['group_id']);
         $clients = $group->clients;
@@ -47,7 +64,7 @@ class BroadcastController extends Controller
                         $provider = app(EmailProvider::class);
                     } elseif ($channel === 'sms') {
                         $recipient = $client->phone;
-                        $provider = app(TwilioSmsProvider::class);
+                        $provider = SmsProviderResolver::resolve();
                     } elseif ($channel === 'whatsapp') {
                         $recipient = $client->whatsapp_number ?? $client->phone;
                         $provider = app(WhatsAppProvider::class);
@@ -59,9 +76,20 @@ class BroadcastController extends Controller
                     }
 
                     $body = str_replace('{name}', $client->name, $validated['body']);
-                    $subject = $validated['subject'] ? str_replace('{name}', $client->name, $validated['subject']) : null;
+                    $subject = !empty($validated['subject']) ? str_replace('{name}', $client->name, $validated['subject']) : null;
 
-                    $result = $provider->send($recipient, $body, $subject);
+                    $metadata = [];
+                    if ($channel === 'sms' && $smsTemplate) {
+                        $rendered = app(TemplateRenderingService::class)->renderTemplate($smsTemplate, $client);
+                        $body = $rendered['body'];
+                        $subject = null;
+                        $metadata = [
+                            'provider_template_id' => $smsTemplate->provider_template_id,
+                            'content_variables' => $rendered['content_variables'],
+                        ];
+                    }
+
+                    $result = $provider->send($recipient, $body, $subject, $metadata);
 
                     if ($result['success']) {
                         DeliveryLog::create([
